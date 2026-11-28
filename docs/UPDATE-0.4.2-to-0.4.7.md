@@ -37,6 +37,6 @@
 
 升级直接更到最新版就行，不用改配置。
 
-遇到问题的话，`[doubao]` 日志行、`%LOCALAPPDATA%\magpie-doubao-work-auth\diagnostics\` 里的文件、完整报错原文，这三样最有帮助。
+遇到问题的话，`[doubao]` 日志行、`%LOCALAPPDATA%\magpie-feishu-doubao-work-reverse\diagnostics\` 里的文件、完整报错原文，这三样最有帮助。
 
 感谢所有提 issue 和 PR 的人，名单在 `CREDITS.md`。

@@ -1,7 +1,5 @@
 # magpie-feishu-doubao-work-reverse
 
-<a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX%20DO-%E7%A4%BE%E5%8C%BA-FFB003?style=flat-square" alt="LINUX DO 社区" /></a>
-
 > **本项目基于 [miaocell/magpie-doubao-work-auth](https://github.com/miaocell/magpie-doubao-work-auth) 发展而来。** 原项目的接口对接、模型菜单解析、多账号凭据管理与全部调试结论，是这个仓库的地基；上游作者与所有贡献者的名单见 [CREDITS.md](CREDITS.md)，本仓库沿用并保留。
 >
 > 感谢所有人的反馈和建议，名单见 [CREDITS.md](CREDITS.md)。
@@ -56,8 +54,8 @@
 ## 装
 
 ```sh
-git clone https://github.com/miaocell/magpie-doubao-work-auth.git
-magpie plugin add ./magpie-doubao-work-auth
+git clone https://github.com/ai-doubao/magpie-feishu-doubao-work-reverse.git
+magpie plugin add ./magpie-feishu-doubao-work-reverse
 magpie plugin login doubao
 magpie provider test doubao
 magpie quota
@@ -77,7 +75,7 @@ Linux 上能用的是对话、流式回复、工具调用、额度、签到，�
 
 Linux 上**没有**的是「浏览器登录」和「从客户端读取」这两项：它们要按 Chrome / 豆包工作的安装路径去找数据，那些路径只覆盖 Windows 和 macOS，硬做只能靠猜，所以登录菜单里直接不显示，免得点进去才失败。
 
-Linux 的安装步骤就是上面那几行，`magpie plugin add` 会自动识别 `os` 字段。保管库落在 `~/.config/magpie-doubao-work-auth/vault/`，每个账号一个 `.bin`（AES-256-GCM 密文），旁边一个 `vault.key`（权限 600）。想换位置可以设 `DOUBAO_WORK_VAULT` 或 `XDG_CONFIG_HOME`。
+Linux 的安装步骤就是上面那几行，`magpie plugin add` 会自动识别 `os` 字段。保管库落在 `~/.config/magpie-feishu-doubao-work-reverse/vault/`，每个账号一个 `.bin`（AES-256-GCM 密文），旁边一个 `vault.key`（权限 600）。想换位置可以设 `DOUBAO_WORK_VAULT` 或 `XDG_CONFIG_HOME`。
 
 ## 登录
 
@@ -187,9 +185,9 @@ Linux 支持是后加的，目前只在「粘贴 Cookie」这条路上验过，�
 
 | 文件 | 位置 |
 | --- | --- |
-| 账号保管库 | `%LOCALAPPDATA%\magpie-doubao-work-auth\vault\`（Windows）<br>`~/.config/magpie-doubao-work-auth/vault/`（macOS / Linux） |
-| 登录用浏览器配置 | `%LOCALAPPDATA%\magpie-doubao-work-auth\browser-profile\` |
-| 临时会话清理记录 | `%LOCALAPPDATA%\magpie-doubao-work-auth\conversations\` |
+| 账号保管库 | `%LOCALAPPDATA%\magpie-feishu-doubao-work-reverse\vault\`（Windows）<br>`~/.config/magpie-feishu-doubao-work-reverse/vault/`（macOS / Linux） |
+| 登录用浏览器配置 | `%LOCALAPPDATA%\magpie-feishu-doubao-work-reverse\browser-profile\` |
+| 临时会话清理记录 | `%LOCALAPPDATA%\magpie-feishu-doubao-work-reverse\conversations\` |
 
 可用 `DOUBAO_WORK_VAULT` 覆盖保管库位置。每个账号一个 `.bin`，Windows 上是 DPAPI 密文，其他平台是 AES-256-GCM 密文（key 在 `vault.key`）。
 
