@@ -2,6 +2,14 @@
 
 只记对使用者有影响的改动，内部重构不写。倒序排列。
 
+## 0.5.0（2026-11-28）
+
+- **不用登录，直接从飞书里接。** 新增登录方式「接入飞书里的豆包工作（免登录）」：不弹任何输入框，直接读飞书当前登着的那个豆包工作账号。飞书把豆包工作当内嵌页面跑在自己的 Chromium 里，登录态是一整套 passport SSO 票据（`passport_access_token` + `passport_access_platform=feishu` + `ttwid` + `x-flow-device-id` + `bd_sso_hi3jfd`），不是网页版那对 `sessionid`。这套票据能直接过 `/passport/account/info/v2/` 和 `/alice/user/launch`，实测拿得到 uid、`bot_id`、真实套餐和完整模型菜单。
+- **飞书开着也能读。** 飞书运行时对 Cookies 库是独占锁，`copyFile` / 直接读 / SQLite 只读打开一律 `EBUSY`，这是之前「读不到当前账号」的真正原因。现在走卷影副本（VSS）：对系统卷做一次快照，从快照里把文件复制出来，文件锁对快照不生效。实测 2~3 秒，不需要退出飞书。卷影要管理员权限，没有时仍然提示「先退出飞书」。
+- **自动续期。** 会话每 10 分钟回飞书重读一次盘（`DOUBAO_FEISHU_REFRESH_MS` 可调）；服务端判 `login invalid` 时立刻重读，不需要用户点任何东西。飞书开着时 `ttwid` / `msToken` 会周期性轮换，重读一次就是续上新的那套。
+- **自动挑 profile。** 登录态可能在 `aha/users/<hash>/profile_main`、`profile_explorer`、`Default`、`Profile N` 任意一个里，这个不猜：把能找到的 Cookies 库全解一遍，按票据完整度打分（`passport_access_token` 100、`sessionid` 90、`ttwid` / `x-flow-device-id` 20 …），取分最高的那份。
+- **飞书关掉也不立刻失效。** 读不到飞书时回落到保管库里存的那份凭据，没过期就继续能用。
+
 ## 0.4.8（2026-11-28）
 
 > 感谢 [@fetdog](https://github.com/fetdog)（[#18](https://github.com/miaocell/magpie-doubao-work-auth/issues/18)）、[@WeeZHnMin](https://github.com/WeeZHnMin)（[#17](https://github.com/miaocell/magpie-doubao-work-auth/issues/17)）、[@notbesttime](https://github.com/notbesttime)（[#10](https://github.com/miaocell/magpie-doubao-work-auth/issues/10)）的报告，这一版主要是他们指出来的问题。
